@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Créer votre compte - Creator Suite{% endblock %}
+
+{% block content %}
+<section class="py-8 sm:py-12 md:py-16 bg-gray-50 dark:bg-gray-900">
+    <div class="max-w-2xl mx-auto px-3 sm:px-4 lg:px-8">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 sm:p-8 md:p-12">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark-green mb-2 text-center">Formulaire de création de compte</h1>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 text-center mb-6 sm:mb-8">Remplissez vos détails et nous créerons vos comptes</p>
+            
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Personal Information Section -->
+                <div class="border-b border-gray-200 dark:border-gray-700 pb-4 sm:pb-6">
+                    <h2 class="text-lg sm:text-xl font-semibold text-dark-green mb-3 sm:mb-4">Informations personnelles</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="{{ form.full_name.id_for_label }}" class="block text-sm font-semibold mb-2">Nom complet *</label>
+                            {{ form.full_name }}
+                            {% if form.full_name.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.full_name.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="{{ form.email.id_for_label }}" class="block text-sm font-semibold mb-2">Adresse e-mail *</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.email.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Phone -->
+                        <div>
+                            <label for="{{ form.phone.id_for_label }}" class="block text-sm font-semibold mb-2">Numéro de téléphone *</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.phone.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Selection -->
+                <div class="border-b border-gray-200 dark:border-gray-700 pb-6">
+                    <h2 class="text-xl font-semibold text-dark-green mb-4">Sélection de plateforme</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Platform -->
+                        <div>
+                            <label for="{{ form.platform.id_for_label }}" class="block text-sm font-semibold mb-2">Quelle plateforme ? *</label>
+                            {{ form.platform }}
+                            {% if form.platform.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.platform.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Preferred Username -->
+                        <div>
+                            <label for="{{ form.preferred_username.id_for_label }}" class="block text-sm font-semibold mb-2">Nom d'utilisateur préféré *</label>
+                            {{ form.preferred_username }}
+                            <p class="text-gray-500 text-xs mt-1">Ce sera votre @username</p>
+                            {% if form.preferred_username.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.preferred_username.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Details -->
+                <div class="border-b border-gray-200 dark:border-gray-700 pb-6">
+                    <h2 class="text-xl font-semibold text-dark-green mb-4">Détails du contenu</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Niche -->
+                        <div>
+                            <label for="{{ form.niche.id_for_label }}" class="block text-sm font-semibold mb-2">Niche du contenu *</label>
+                            {{ form.niche }}
+                            <p class="text-gray-500 text-xs mt-1">Par ex., Gaming, Beauté, Éducation, Fitness, Finance</p>
+                            {% if form.niche.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.niche.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label for="{{ form.description.id_for_label }}" class="block text-sm font-semibold mb-2">Description du contenu *</label>
+                            {{ form.description }}
+                            <p class="text-gray-500 text-xs mt-1">Parlez-nous de votre idée de contenu et ce qui la rend unique</p>
+                            {% if form.description.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.description.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Experience Level -->
+                        <div>
+                            <label for="{{ form.experience.id_for_label }}" class="block text-sm font-semibold mb-2">Niveau d'expérience *</label>
+                            {{ form.experience }}
+                            {% if form.experience.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.experience.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Links & Social -->
+                <div class="pb-6">
+                    <h2 class="text-xl font-semibold text-dark-green mb-4">Informations supplémentaires</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Website -->
+                        <div>
+                            <label for="{{ form.website.id_for_label }}" class="block text-sm font-semibold mb-2">Site Web (Optionnel)</label>
+                            {{ form.website }}
+                            <p class="text-gray-500 text-xs mt-1">Si vous avez un site personnel ou un blog</p>
+                            {% if form.website.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.website.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Instagram -->
+                        <div>
+                            <label for="{{ form.instagram.id_for_label }}" class="block text-sm font-semibold mb-2">Pseudo Instagram (Optionnel)</label>
+                            {{ form.instagram }}
+                            <p class="text-gray-500 text-xs mt-1">Votre compte Instagram existant (le cas échéant)</p>
+                            {% if form.instagram.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.instagram.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full px-6 py-3 bg-dark-green hover:bg-light-green text-white font-bold rounded-lg transition transform hover:scale-105">
+                        Soumettre la demande de création de compte
+                    </button>
+                    <p class="text-gray-500 text-xs text-center mt-4">En soumettant, vous acceptez nos conditions d'utilisation</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,225 @@
+PROJECT STRUCTURE - Creator Suite
+==================================
+
+tiktok/
+│
+├── config/                          # Django Configuration
+│   ├── __init__.py
+│   ├── settings.py                 # Django settings
+│   ├── urls.py                     # Main URL routing
+│   └── wsgi.py                     # WSGI application
+│
+├── apps/                           # Django Applications
+│   ├── __init__.py
+│   └── accounts/                   # Main app for account requests
+│       ├── __init__.py
+│       ├── admin.py                # Admin interface customization
+│       ├── apps.py                 # App configuration
+│       ├── forms.py                # Account request form (with Tailwind)
+│       ├── models.py               # AccountRequest model
+│       ├── urls.py                 # URL routing
+│       └── views.py                # Views (home, create, success, dashboard, detail)
+│
+├── theme/                          # Theme Configuration
+│   ├── __init__.py
+│   ├── apps.py                     # Theme app config
+│   └── tailwind.config.js          # Tailwind configuration (reference)
+│
+├── templates/                      # HTML Templates
+│   ├── base.html                   # Base template (nav, footer, dark mode)
+│   ├── home.html                   # Home page (hero, features, pricing)
+│   ├── create_account.html         # Account creation form
+│   ├── success.html                # Success confirmation page
+│   ├── dashboard.html              # Admin dashboard with statistics
+│   └── request_detail.html         # Detailed request view
+│
+├── static/                         # Static files (CSS, JS, images)
+│   ├── css/                        # Custom CSS (if needed)
+│   ├── js/                         # Custom JavaScript (if needed)
+│   └── images/                     # Images
+│
+├── media/                          # User uploaded files (created by Django)
+│
+├── manage.py                       # Django management script
+├── requirements.txt                # Python dependencies
+├── README.md                       # Full documentation
+├── SETUP.md                        # Quick setup guide
+├── STRUCTURE.txt                   # This file
+├── .gitignore                      # Git ignore file
+└── db.sqlite3                      # Database (created after migration)
+
+
+COLOR SCHEME
+============
+
+Colors defined in templates/base.html:
+- Space Gray:  #1a1a1a  (dark backgrounds)
+- Dark Green:  #1B5E20  (primary brand color)
+- Light Green: #2E7D32  (secondary/hover state)
+- White:       #ffffff  (light mode background)
+- Black:       #000000  (text)
+
+
+KEY FEATURES
+============
+
+1. HOME PAGE (/)
+   - Hero section with call-to-action
+   - 6 feature cards with icons and descriptions
+   - 3-tier pricing table (TikTok Only, Both, YouTube Only)
+   - Responsive grid layout
+   - Dark mode support
+
+2. CREATE ACCOUNT (/create-account/)
+   - Multi-section form:
+     * Personal Information (name, email, phone)
+     * Platform Selection (TikTok, YouTube, or Both)
+     * Content Details (niche, description, experience)
+     * Additional Info (website, Instagram)
+   - Tailwind-styled inputs with focus states
+   - Form validation with error messages
+   - Submit button with hover effects
+
+3. SUCCESS PAGE (/success/<id>/)
+   - Confirmation message with success icon
+   - Request details display
+   - "What Happens Next" timeline (4 steps)
+   - Contact information
+   - Navigation links
+
+4. DASHBOARD (/dashboard/)
+   - Statistics cards (Total, Pending, Completed)
+   - Table of all requests with:
+     * Name, Email, Platform
+     * Username, Status, Date
+     * Quick view links
+   - Empty state for no requests
+   - Status badges with color coding
+
+5. REQUEST DETAIL (/request/<id>/)
+   - Full request information display
+   - Personal info section
+   - Account details section
+   - Content description
+   - Additional information
+   - Timeline with visual indicators
+   - Action buttons
+
+6. ADMIN INTERFACE (/admin/)
+   - Django admin customization
+   - List view with filters and search
+   - Inline editing
+   - Status management
+
+
+TAILWIND CSS CLASSES USED
+==========================
+
+Layout:
+- max-w-7xl, max-w-4xl, max-w-2xl
+- grid, grid-cols-1, md:grid-cols-2, md:grid-cols-3, md:grid-cols-4
+- flex, flex-col, flex-row, gap-*, items-*, justify-*
+- space-y-*, space-x-*
+
+Colors:
+- bg-white, bg-gray-*, bg-dark-green, bg-light-green
+- text-gray-*, text-dark-green, text-white
+- border-gray-*, border-dark-green
+- dark:bg-gray-*, dark:text-white, dark:border-gray-*
+
+Text:
+- text-*, font-bold, font-semibold, uppercase, lowercase
+- leading-tight, leading-relaxed
+
+Interactive:
+- hover:*, transition, transform, hover:scale-*
+- focus:outline-none, focus:ring-*
+- cursor-pointer, disabled:opacity-*
+
+Responsive:
+- sm:, md:, lg:, xl:, 2xl:
+- hidden, block, inline-block, inline
+
+Dark Mode:
+- dark: prefix for dark mode classes
+- class="dark" on html element
+- Uses localStorage for persistence
+
+
+DATABASE MODEL
+==============
+
+AccountRequest:
+  - id: Primary Key (auto)
+  - full_name: CharField(max_length=100)
+  - email: EmailField()
+  - phone: CharField(max_length=20)
+  - platform: CharField (choices: tiktok, youtube, both)
+  - preferred_username: CharField(max_length=100)
+  - niche: CharField(max_length=100)
+  - description: TextField()
+  - website: URLField (optional)
+  - instagram: CharField(max_length=100, optional)
+  - experience: CharField (choices: beginner, intermediate, advanced)
+  - status: CharField (choices: pending, in_progress, completed)
+  - created_at: DateTimeField (auto)
+  - updated_at: DateTimeField (auto)
+
+
+VIEWS
+=====
+
+home():
+  GET -> Renders home.html with features and pricing
+
+create_account():
+  GET -> Renders form.html
+  POST -> Saves AccountRequest, redirects to success page
+
+account_success(pk):
+  GET -> Renders success.html with request details
+
+dashboard():
+  GET -> Renders dashboard.html with all requests and stats
+
+request_detail(pk):
+  GET -> Renders request_detail.html with full information
+
+
+URLS
+====
+
+/                      → home()
+/create-account/       → create_account()
+/success/<id>/         → account_success()
+/dashboard/            → dashboard()
+/request/<id>/         → request_detail()
+/admin/                → Django Admin
+
+
+DARK MODE IMPLEMENTATION
+========================
+
+Trigger: #theme-toggle button in navigation
+Storage: localStorage.setItem('theme', 'light'|'dark')
+Class: <html class="dark"> enables dark mode
+Prefix: dark: in Tailwind classes
+Icons: Sun/Moon toggle icons with conditional display
+Persistence: Loads saved preference on page load
+
+
+DEPLOYMENT CHECKLIST
+====================
+
+Before going live:
+☐ Set DEBUG = False in settings.py
+☐ Change SECRET_KEY to a secure value
+☐ Set ALLOWED_HOSTS to your domain
+☐ Use PostgreSQL instead of SQLite
+☐ Set up static files collection
+☐ Configure email settings for notifications
+☐ Set up HTTPS/SSL certificate
+☐ Create .env file for sensitive data
+☐ Run python manage.py collectstatic
+☐ Set up proper logging
+☐ Configure backup strategy

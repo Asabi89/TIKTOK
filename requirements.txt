@@ -1,0 +1,4 @@
+Django==4.2.7
+python-decouple==3.8
+twilio==9.0.0
+requests==2.31.0

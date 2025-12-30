@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfect Money Crypto - Creator Suite{% endblock %}
+
+{% block content %}
+<section class="py-8 sm:py-12 md:py-16 bg-gray-50 dark:bg-gray-900">
+    <div class="max-w-2xl mx-auto px-3 sm:px-4 lg:px-8">
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-6 sm:p-8 md:p-12">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-dark-green mb-2 text-center">💰 Perfect Money & Crypto</h1>
+            <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 text-center mb-6 sm:mb-8">Acheter, vendre ou créer votre compte Perfect Money</p>
+            
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                <!-- Personal Information Section -->
+                <div class="border-b border-gray-200 dark:border-gray-700 pb-4 sm:pb-6">
+                    <h2 class="text-lg sm:text-xl font-semibold text-dark-green mb-3 sm:mb-4">Informations personnelles</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="{{ form.full_name.id_for_label }}" class="block text-sm font-semibold mb-2">Nom complet *</label>
+                            {{ form.full_name }}
+                            {% if form.full_name.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.full_name.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="{{ form.email.id_for_label }}" class="block text-sm font-semibold mb-2">Adresse e-mail *</label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.email.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Phone -->
+                        <div>
+                            <label for="{{ form.phone.id_for_label }}" class="block text-sm font-semibold mb-2">Numéro de téléphone *</label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.phone.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Details -->
+                <div class="border-b border-gray-200 dark:border-gray-700 pb-6">
+                    <h2 class="text-xl font-semibold text-dark-green mb-4">Détails du service</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Service Type -->
+                        <div>
+                            <label for="{{ form.service_type.id_for_label }}" class="block text-sm font-semibold mb-2">Type de service *</label>
+                            {{ form.service_type }}
+                            {% if form.service_type.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.service_type.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Amount -->
+                        <div>
+                            <label for="{{ form.amount.id_for_label }}" class="block text-sm font-semibold mb-2">Montant (USD) *</label>
+                            {{ form.amount }}
+                            {% if form.amount.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.amount.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Crypto Type -->
+                        <div>
+                            <label for="{{ form.crypto_type.id_for_label }}" class="block text-sm font-semibold mb-2">Type de cryptomonnaie</label>
+                            {{ form.crypto_type }}
+                            <p class="text-gray-500 text-xs mt-1">Bitcoin, Ethereum, USDT, etc.</p>
+                            {% if form.crypto_type.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.crypto_type.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Wallet Address -->
+                        <div>
+                            <label for="{{ form.wallet_address.id_for_label }}" class="block text-sm font-semibold mb-2">Adresse du portefeuille (si applicable)</label>
+                            {{ form.wallet_address }}
+                            <p class="text-gray-500 text-xs mt-1">Votre adresse crypto pour les virements</p>
+                            {% if form.wallet_address.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.wallet_address.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment & Details -->
+                <div class="pb-6">
+                    <h2 class="text-xl font-semibold text-dark-green mb-4">Mode de paiement</h2>
+                    
+                    <div class="space-y-4">
+                        <!-- Preferred Payment -->
+                        <div>
+                            <label for="{{ form.preferred_payment.id_for_label }}" class="block text-sm font-semibold mb-2">Mode de paiement préféré *</label>
+                            {{ form.preferred_payment }}
+                            {% if form.preferred_payment.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.preferred_payment.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Description -->
+                        <div>
+                            <label for="{{ form.description.id_for_label }}" class="block text-sm font-semibold mb-2">Détails supplémentaires *</label>
+                            {{ form.description }}
+                            <p class="text-gray-500 text-xs mt-1">Décrivez votre demande en détail</p>
+                            {% if form.description.errors %}
+                                <p class="text-red-600 text-sm mt-1">{{ form.description.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full px-6 py-3 bg-dark-green hover:bg-light-green text-white font-bold rounded-lg transition transform hover:scale-105">
+                        Soumettre la demande Perfect Money
+                    </button>
+                    <p class="text-gray-500 text-xs text-center mt-4">En soumettant, vous acceptez nos conditions d'utilisation</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

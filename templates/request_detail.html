@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block title %}Détails de la demande - Creator Suite{% endblock %}
+
+{% block content %}
+<section class="py-8 sm:py-12 md:py-16 bg-gray-50 dark:bg-gray-900">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 lg:px-8">
+        <a href="{% url 'dashboard' %}" class="text-dark-green hover:text-light-green font-semibold mb-4 sm:mb-6 inline-block text-sm sm:text-base">← Retour au tableau de bord</a>
+
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-xl p-8 md:p-12">
+            <div class="flex justify-between items-start mb-8">
+                <div>
+                    <h1 class="text-4xl font-bold text-dark-green mb-2">{{ account.full_name }}</h1>
+                    <p class="text-gray-600 dark:text-gray-400">Request #{{ account.pk }}</p>
+                </div>
+                <span class="inline-block px-4 py-2 rounded-full font-semibold text-sm
+                    {% if account.status == 'pending' %}
+                        bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200
+                    {% elif account.status == 'in_progress' %}
+                        bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200
+                    {% elif account.status == 'completed' %}
+                        bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200
+                    {% endif %}
+                ">
+                    {{ account.get_status_display }}
+                </span>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="border-b border-gray-200 dark:border-gray-700 pb-8 mb-8">
+                <h2 class="text-2xl font-bold text-dark-green mb-6">Personal Information</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Full Name</p>
+                        <p class="text-xl font-semibold">{{ account.full_name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Email</p>
+                        <p class="text-xl font-semibold">
+                            <a href="mailto:{{ account.email }}" class="text-dark-green hover:text-light-green">{{ account.email }}</a>
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Phone</p>
+                        <p class="text-xl font-semibold">{{ account.phone }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Experience Level</p>
+                        <p class="text-xl font-semibold">{{ account.get_experience_display }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Details -->
+            <div class="border-b border-gray-200 dark:border-gray-700 pb-8 mb-8">
+                <h2 class="text-2xl font-bold text-dark-green mb-6">Account Details</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Platform(s)</p>
+                        <p class="text-xl font-semibold text-dark-green">{{ account.get_platform_display }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Preferred Username</p>
+                        <p class="text-xl font-semibold">@{{ account.preferred_username }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Content Niche</p>
+                        <p class="text-xl font-semibold">{{ account.niche }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Description -->
+            <div class="border-b border-gray-200 dark:border-gray-700 pb-8 mb-8">
+                <h2 class="text-2xl font-bold text-dark-green mb-6">Content Description</h2>
+                <div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-lg">
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap">{{ account.description }}</p>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            {% if account.website or account.instagram %}
+                <div class="pb-8 mb-8">
+                    <h2 class="text-2xl font-bold text-dark-green mb-6">Additional Information</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        {% if account.website %}
+                            <div>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Website</p>
+                                <p class="text-xl">
+                                    <a href="{{ account.website }}" target="_blank" rel="noopener noreferrer" class="text-dark-green hover:text-light-green break-all">
+                                        {{ account.website }}
+                                    </a>
+                                </p>
+                            </div>
+                        {% endif %}
+                        {% if account.instagram %}
+                            <div>
+                                <p class="text-gray-600 dark:text-gray-400 text-sm font-semibold uppercase mb-2">Instagram</p>
+                                <p class="text-xl font-semibold">{{ account.instagram }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Timeline -->
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-8">
+                <h2 class="text-2xl font-bold text-dark-green mb-6">Timeline</h2>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-10 h-10 bg-dark-green rounded-full flex items-center justify-center text-white"><i class='bx bxs-file'></i></div>
+                            <div class="w-1 h-12 bg-gray-300 dark:bg-gray-600"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-dark-green">Request Submitted</p>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">{{ account.created_at|date:"F d, Y H:i" }}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white
+                                {% if account.status != 'pending' %}
+                                    bg-light-green
+                                {% else %}
+                                    bg-gray-300
+                                {% endif %}
+                                "><i class='bx bxs-cog'></i></div>
+                            <div class="w-1 h-12 bg-gray-300 dark:bg-gray-600"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold {% if account.status != 'pending' %}text-light-green{% else %}text-gray-400{% endif %}">In Progress</p>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                {% if account.status != 'pending' %}
+                                    {{ account.updated_at|date:"F d, Y H:i" }}
+                                {% else %}
+                                    Coming soon
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white
+                                {% if account.status == 'completed' %}
+                                    bg-green-500
+                                {% else %}
+                                    bg-gray-300
+                                {% endif %}
+                                "><i class='bx bxs-check'></i></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold {% if account.status == 'completed' %}text-green-500{% else %}text-gray-400{% endif %}">Completed</p>
+                            <p class="text-gray-600 dark:text-gray-400 text-sm">
+                                {% if account.status == 'completed' %}
+                                    {{ account.updated_at|date:"F d, Y H:i" }}
+                                {% else %}
+                                    Pending
+                                {% endif %}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-12 pt-8 border-t border-gray-200 dark:border-gray-700 flex gap-4">
+                <a href="{% url 'dashboard' %}" class="px-6 py-3 bg-dark-green hover:bg-light-green text-white font-semibold rounded-lg transition">
+                    Back to Dashboard
+                </a>
+                <a href="{% url 'home' %}" class="px-6 py-3 border-2 border-dark-green text-dark-green hover:bg-dark-green hover:text-white font-semibold rounded-lg transition">
+                    Home Page
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
